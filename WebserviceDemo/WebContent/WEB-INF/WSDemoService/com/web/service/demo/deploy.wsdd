@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Use this file to deploy some handlers/chains and services      --><!-- Two ways to do this:                                           --><!--   java org.apache.axis.client.AdminClient deploy.wsdd          --><!--      after the axis server is running                          --><!-- or                                                             --><!--   java org.apache.axis.utils.Admin client|server deploy.wsdd   --><!--      from the same directory that the Axis engine runs         --><deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+  <!-- Services from WSDemoService WSDL service -->
+
+  <service name="WSDemo" provider="java:RPC" style="wrapped" use="literal">
+      <parameter name="wsdlTargetNamespace" value="http://demo.service.web.com"/>
+      <parameter name="wsdlServiceElement" value="WSDemoService"/>
+      <parameter name="schemaQualified" value="http://demo.service.web.com"/>
+      <parameter name="wsdlServicePort" value="WSDemo"/>
+      <parameter name="className" value="com.web.service.demo.WSDemo"/>
+      <parameter name="wsdlPortType" value="WSDemo"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <operation xmlns:operNS="http://demo.service.web.com" xmlns:retNS="http://demo.service.web.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="getTest" qname="operNS:getTest" returnQName="retNS:getTestReturn" returnType="rtns:string" soapAction="">
+      </operation>
+      <operation xmlns:operNS="http://demo.service.web.com" name="setTest" qname="operNS:setTest" soapAction="">
+        <parameter xmlns:pns="http://demo.service.web.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:test" type="tns:string"/>
+      </operation>
+      <parameter name="allowedMethods" value="setTest getTest"/>
+
+  </service>
+</deployment>

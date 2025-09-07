@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://demo.service.web.com" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://demo.service.web.com" xmlns:intf="http://demo.service.web.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<!--WSDL created by Apache Axis version: 1.4
+Built on Apr 22, 2006 (06:55:48 PDT)-->
+ <wsdl:types>
+  <schema elementFormDefault="qualified" targetNamespace="http://demo.service.web.com" xmlns="http://www.w3.org/2001/XMLSchema">
+   <element name="getTest">
+    <complexType/>
+   </element>
+   <element name="getTestResponse">
+    <complexType>
+     <sequence>
+      <element name="getTestReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="setTest">
+    <complexType>
+     <sequence>
+      <element name="test" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="setTestResponse">
+    <complexType/>
+   </element>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="setTestResponse">
+
+      <wsdl:part element="impl:setTestResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getTestResponse">
+
+      <wsdl:part element="impl:getTestResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getTestRequest">
+
+      <wsdl:part element="impl:getTest" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="setTestRequest">
+
+      <wsdl:part element="impl:setTest" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:portType name="WSDemo">
+
+      <wsdl:operation name="getTest">
+
+         <wsdl:input message="impl:getTestRequest" name="getTestRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:getTestResponse" name="getTestResponse">
+
+       </wsdl:output>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="setTest">
+
+         <wsdl:input message="impl:setTestRequest" name="setTestRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:setTestResponse" name="setTestResponse">
+
+       </wsdl:output>
+
+      </wsdl:operation>
+
+   </wsdl:portType>
+
+   <wsdl:binding name="WSDemoSoapBinding" type="impl:WSDemo">
+
+      <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+      <wsdl:operation name="getTest">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="getTestRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="getTestResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="setTest">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="setTestRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="setTestResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+      </wsdl:operation>
+
+   </wsdl:binding>
+
+   <wsdl:service name="WSDemoService">
+
+      <wsdl:port binding="impl:WSDemoSoapBinding" name="WSDemo">
+
+         <wsdlsoap:address location="http://localhost:8080/WebserviceDemo/services/WSDemo"/>
+
+      </wsdl:port>
+
+   </wsdl:service>
+
+</wsdl:definitions>
